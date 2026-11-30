@@ -97,16 +97,80 @@ and you can open your files from your phone or another computer without plugging
 - 🪶 **Light and simple** — no complicated setup, no account, nothing to configure.
 ---
  
-## Get started
+## How to run DataDocks
  
-**What you need:** a Windows PC. If you run it from the project files, install
-[Python 3.10 or newer](https://www.python.org/downloads/) first and tick **"Add Python to PATH"**.
+### Step 1 — Install Python (one time only)
  
-1. Download or extract the DataDocks folder somewhere permanent (for example `C:\DataDocks`).
-2. Double-click **`install_shortcut.bat`**.
+1. Go to [python.org/downloads](https://www.python.org/downloads/) and download **Python 3.10 or newer**.
+2. Open the installer and **tick "Add Python to PATH"** at the bottom of the first screen. This is important.
+3. Click **Install Now** and wait until it finishes.
+> Already have Python? Open Command Prompt, type `python --version` and press Enter. If you see 3.10 or higher, you're ready.
+ 
+### Step 2 — Get the DataDocks folder
+ 
+1. Download the project (green **Code** button → **Download ZIP** on GitHub).
+2. **Right-click the ZIP → Extract All.**
+3. Move the extracted `DataDocks` folder to a place it can stay, for example `C:\DataDocks`.
+   Don't run it from inside the ZIP, and don't delete or move the folder later.
+### Step 3 — Choose how you want to open it
+ 
+#### ✅ Option A — Desktop icon (easiest, recommended)
+ 
+1. Open the `DataDocks` folder.
+2. Double-click **`install_shortcut.bat`**. Wait while it sets things up (first time takes a minute).
 3. A **DataDocks** icon appears on your Desktop.
-4. Double-click it — DataDocks opens in its own window. That's it! 🎉
-Prefer a single `DataDocks.exe`? Double-click **`build_exe.bat`** once and it creates one for you.
+4. Double-click that icon. DataDocks opens in its own window, like any other app. 🎉
+From now on, just double-click the Desktop icon whenever you want to use DataDocks.
+ 
+#### 🖥️ Option B — One `DataDocks.exe` file
+ 
+1. Open the `DataDocks` folder and double-click **`build_exe.bat`**.
+2. Wait 1–3 minutes. When it says **Done**, you'll find **`DataDocks.exe`** in the same folder.
+3. Double-click `DataDocks.exe` to run. You can copy it to your Desktop or any folder.
+**Don't want to install Python at all?** Build the `.exe` online for free:
+1. Put the project on GitHub.
+2. Open your repository → **Actions** → **Build DataDocks.exe** → **Run workflow**.
+3. When it turns green, open the run and download **DataDocks-exe** from **Artifacts**. Extract it and run.
+#### 🌐 Option C — Open it in your browser (also lets your phone connect)
+ 
+1. Open the `DataDocks` folder and double-click **`start_datadocks.bat`**.
+2. Keep the black window open (minimize it, don't close it).
+3. Open your browser and go to **http://localhost:8000**.
+This option is also the one to use if you want to open DataDocks from your **phone or another computer**.
+ 
+### Step 4 — Open DataDocks on your phone or another PC (optional)
+ 
+1. Start DataDocks with **Option C**.
+2. In DataDocks, open **Terminal** and type `ip`. It shows a link like `http://192.168.1.20:8000`.
+3. On your phone or other computer (connected to the **same Wi-Fi**), open that link in the browser.
+4. If it doesn't open, Windows may be asking to allow Python through the firewall. Click **Allow access** (Private networks).
+### Start DataDocks automatically when Windows starts (optional)
+ 
+1. Right-click **`install_startup.ps1`** → **Run with PowerShell**.
+2. From now on DataDocks starts quietly in the background every time you log in.
+3. To turn it off later: open PowerShell in the folder and run `.\install_startup.ps1 -Uninstall`.
+### How to close DataDocks
+ 
+- **Option A / B:** just close the DataDocks window.
+- **Option C:** close the black window.
+### Where are my files saved?
+ 
+- Option A, C and `start_datadocks.bat`: inside the `DataDocks` folder (`uploads` and `database`).
+- Option B (`DataDocks.exe`): in `C:\Users\<your name>\AppData\Local\DataDocks`.
+To back up your files, copy the **uploads** folder and the **database** folder together.
+ 
+### Something not working?
+ 
+| Problem | What to do |
+|---|---|
+| "`python` is not recognized" | Python wasn't added to PATH. Reinstall it and tick **Add Python to PATH**, then try again. |
+| The setup stops with an error | Make sure you have internet during the first setup (it downloads what it needs), then run the `.bat` again. |
+| Windows says **"Windows protected your PC"** | Click **More info → Run anyway**. |
+| `DataDocks.exe` is blocked and there's no "Run anyway" | Your PC has *Smart App Control* on, which blocks apps without a paid signature. Use **Option A** or **Option C** instead — they work without the `.exe`. |
+| The app opens in the browser instead of its own window | That's fine, it works the same. For the app window, install **Microsoft Edge WebView2 Runtime** (free from Microsoft). |
+| "Port already in use" / page doesn't open | DataDocks may already be running. Close it fully and start again. |
+| My phone can't open the link | Same Wi-Fi? Started with **Option C**? Allowed Python in the firewall? Try the link from `ip` again. |
+| My files are missing | Make sure you're opening the same `DataDocks` folder you used before. Your files live inside it. |
  
 ---
  
