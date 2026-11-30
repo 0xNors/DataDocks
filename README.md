@@ -6,8 +6,7 @@
 Upload, organize, preview and download your files from a clean, modern dashboard.
 No subscription. No storage limit but your own disk. Your files never leave your computer.
  
-<br>
-<img src="docs/screenshots/01-dashboard.png" alt="DataDocks dashboard" width="900">
+
 </div>
 ---
  
@@ -25,53 +24,48 @@ device on your Wi-Fi, and stay in full control of your data.
 See everything at a glance: how many files you have, how much space they use, what you worked on
 recently, and what kind of files take the most space.
  
-<img src="docs/screenshots/01-dashboard.png" alt="Dashboard" width="800">
+
 ### 📁 My Files — folders, just like on your computer
 Create folders, organize your files, rename, move or copy them in a click.
  
-<img src="docs/screenshots/02-my-files.png" alt="My Files" width="800">
-<img src="docs/screenshots/03-folder-photos.png" alt="Inside a folder" width="800">
+
 ### 👁️ Preview without downloading
 Open photos, videos, music, PDFs and even code files right inside DataDocks.
  
-<img src="docs/screenshots/04-preview-image.png" alt="Image preview" width="800">
+
 ### 🖱️ Right-click menu
 Right-click any file to preview, download, favorite, rename, move, copy or delete it.
  
-<img src="docs/screenshots/11-file-menu.png" alt="Right-click menu" width="800">
+
 ### 🔍 Instant search
 Type a name, a file type or a category and results appear immediately.
  
-<img src="docs/screenshots/06-search.png" alt="Search" width="800">
+
 ### 🗂️ Grid or List — your choice
 Switch between big visual cards and a compact detailed list any time.
  
-<img src="docs/screenshots/05-list-view.png" alt="List view" width="800">
+
 ### ⭐ Favorites
 Star the files you use most and find them in one place.
  
-<img src="docs/screenshots/07-favorites.png" alt="Favorites" width="800">
+
 ### 🗑️ Trash — nothing is lost by accident
 Deleted something by mistake? Restore it. Want it gone for good? Delete it permanently or empty the Trash.
  
-<img src="docs/screenshots/08-trash.png" alt="Trash" width="800">
+
 ### 📱 Works great on your phone
 Open DataDocks on your phone's browser (same Wi-Fi) and use it just like on the PC.
  
-<p>
-<img src="docs/screenshots/12-mobile-dashboard.png" alt="Phone dashboard" width="260">
-&nbsp;&nbsp;
-<img src="docs/screenshots/13-mobile-files.png" alt="Phone files" width="260">
-</p>
+
 ### 💻 Built-in Terminal
 Need your IP address or want to check your network? No need to open another window — it's built in.
 Type `ip` and you instantly get the link to open DataDocks from your phone or another PC.
  
-<img src="docs/screenshots/09-terminal.png" alt="Built-in terminal" width="800">
+
 ### ⚙️ Settings
 Check server status, uptime and storage, and choose your default view.
  
-<img src="docs/screenshots/10-settings.png" alt="Settings" width="800">
+
 ---
  
 ## How is DataDocks different?
