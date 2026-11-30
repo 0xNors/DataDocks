@@ -1,0 +1,273 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="app" id="app">
+
+  <!-- ============================== HEADER ============================== -->
+  <header class="app-header">
+    <div class="header-left">
+      <button class="icon-btn menu-toggle-btn" id="menuToggleBtn" data-icon="menu" aria-label="Open menu"></button>
+      <div class="logo" aria-label="{{ server_name }}">
+        <svg viewBox="0 0 28 28" class="logo-mark" aria-hidden="true">
+          <rect width="28" height="28" rx="7" fill="var(--bg-void-2)"/>
+          <path d="M5 17c2.4 2.2 4.8 2.2 7 0s4.6-2.2 7 0 4.8 2.2 4 0" stroke="var(--accent-teal)" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M5 12c2.4 2.2 4.8 2.2 7 0s4.6-2.2 7 0" stroke="var(--accent-teal)" stroke-width="1.4" fill="none" stroke-linecap="round" opacity="0.5"/>
+        </svg>
+        <span class="logo-word">Data<span class="logo-word-accent">Docks</span></span>
+      </div>
+      <div class="status-pill" id="statusPill" title="Server status">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="statusLabel">Connecting…</span>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <div class="harbor-gauge" id="harborGauge" title="Storage used">
+        <svg viewBox="0 0 40 40" class="gauge-ring">
+          <circle cx="20" cy="20" r="16" class="gauge-track"/>
+          <circle cx="20" cy="20" r="16" class="gauge-fill" id="gaugeFill"/>
+        </svg>
+        <div class="gauge-readout">
+          <span id="gaugePercent">0%</span>
+        </div>
+      </div>
+      <div class="storage-text">
+        <span id="storageUsedText">0 B</span>
+        <span class="storage-text-muted">/ <span id="storageTotalText">–</span></span>
+      </div>
+
+      <div class="user-chip">
+        <span class="user-avatar" aria-hidden="true">{{ owner[:1] }}</span>
+        <span class="user-name">{{ owner }}</span>
+      </div>
+
+      <button class="icon-btn" id="settingsBtn" aria-label="Settings" data-icon="settings"></button>
+    </div>
+  </header>
+
+  <div class="app-body">
+
+    <!-- ============================== SIDEBAR ============================== -->
+    <aside class="sidebar">
+      <nav class="sidebar-nav">
+        <button class="nav-item is-active" data-view="dashboard" data-icon="home">
+          <span class="nav-label">Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="files" data-icon="folder">
+          <span class="nav-label">My Files</span>
+        </button>
+        <button class="nav-item" data-view="favorites" data-icon="star">
+          <span class="nav-label">Favorites</span>
+        </button>
+        <button class="nav-item" data-view="recent" data-icon="clock">
+          <span class="nav-label">Recent Files</span>
+        </button>
+        <button class="nav-item" data-view="trash" data-icon="trash">
+          <span class="nav-label">Trash</span>
+        </button>
+        <button class="nav-item" data-view="settings" data-icon="sliders">
+          <span class="nav-label">Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-storage-label">Storage</div>
+        <div class="sidebar-bar"><div class="sidebar-bar-fill" id="sidebarStorageFill"></div></div>
+        <div class="sidebar-storage-detail" id="sidebarStorageDetail">Calculating…</div>
+      </div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebarOverlay" hidden></div>
+
+    <!-- ============================== MAIN ============================== -->
+    <main class="main">
+
+      <!-- Toolbar -->
+      <div class="toolbar" id="toolbar">
+        <div class="search-box">
+          <span class="search-icon" data-icon="search" aria-hidden="true"></span>
+          <input type="search" id="searchInput" placeholder="Search files by name, extension, or category" aria-label="Search files">
+        </div>
+
+        <div class="toolbar-actions">
+          <button class="btn btn-accent" id="uploadBtn" data-icon="upload">
+            <span>Upload</span>
+          </button>
+          <button class="btn" id="newFolderBtn" data-icon="new-folder">
+            <span>New folder</span>
+          </button>
+          <button class="btn btn-icon-only" id="refreshBtn" data-icon="refresh" aria-label="Refresh"></button>
+          <div class="view-switch" role="group" aria-label="Switch view">
+            <button class="view-switch-btn is-active" id="gridViewBtn" data-icon="grid" aria-label="Grid view"></button>
+            <button class="view-switch-btn" id="listViewBtn" data-icon="list" aria-label="List view"></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Breadcrumb (My Files only) -->
+      <div class="breadcrumb" id="breadcrumb" hidden></div>
+
+      <!-- ============================== DASHBOARD VIEW ============================== -->
+      <section class="view-panel" id="view-dashboard">
+        <h1 class="view-title">Welcome back, {{ owner }}</h1>
+        <p class="view-subtitle">Here's what's happening on your server right now.</p>
+
+        <div class="stat-grid">
+          <div class="stat-card">
+            <span class="stat-label">Files stored</span>
+            <span class="stat-value" id="statFileCount">–</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Folders</span>
+            <span class="stat-value" id="statFolderCount">–</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Storage used</span>
+            <span class="stat-value" id="statStorageUsed">–</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">In trash</span>
+            <span class="stat-value" id="statTrashCount">–</span>
+          </div>
+        </div>
+
+        <div class="dashboard-columns">
+          <div class="dashboard-col">
+            <h2 class="section-heading">Recent activity</h2>
+            <div class="mini-file-list" id="dashboardRecent"></div>
+          </div>
+          <div class="dashboard-col">
+            <h2 class="section-heading">Storage by category</h2>
+            <div class="category-breakdown" id="categoryBreakdown"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== EXPLORER VIEW (files / favorites / recent / trash) ============================== -->
+      <section class="view-panel" id="view-explorer" hidden>
+        <div class="trash-banner" id="trashBanner" hidden>
+          <span>Items in trash are kept until you delete them forever or restore them.</span>
+          <button class="btn btn-danger-ghost" id="emptyTrashBtn">Empty trash</button>
+        </div>
+
+        <div class="folder-grid" id="folderGrid"></div>
+        <div class="file-grid" id="fileGrid"></div>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <div class="empty-icon" data-icon="folder-open" aria-hidden="true"></div>
+          <p class="empty-title" id="emptyTitle">No files here yet</p>
+          <p class="empty-body" id="emptyBody">Upload a file or drag one into this window to get started.</p>
+        </div>
+      </section>
+
+      <!-- ============================== SETTINGS VIEW ============================== -->
+      <section class="view-panel" id="view-settings" hidden>
+        <h1 class="view-title">Settings</h1>
+        <p class="view-subtitle">Server preferences for {{ owner }}'s DataDocks instance.</p>
+
+        <div class="settings-grid">
+          <div class="settings-card">
+            <h2 class="section-heading">Server</h2>
+            <dl class="settings-list">
+              <div><dt>Server name</dt><dd>{{ server_name }}</dd></div>
+              <div><dt>Owner</dt><dd>{{ owner }}</dd></div>
+              <div><dt>Version</dt><dd id="settingsVersion">–</dd></div>
+              <div><dt>Uptime</dt><dd id="settingsUptime">–</dd></div>
+              <div><dt>Local address</dt><dd>http://localhost:8000</dd></div>
+            </dl>
+          </div>
+
+          <div class="settings-card">
+            <h2 class="section-heading">Storage</h2>
+            <dl class="settings-list">
+              <div><dt>Used</dt><dd id="settingsUsed">–</dd></div>
+              <div><dt>Free on disk</dt><dd id="settingsFree">–</dd></div>
+              <div><dt>Trash</dt><dd id="settingsTrash">–</dd></div>
+              <div><dt>Files / folders</dt><dd id="settingsCounts">–</dd></div>
+            </dl>
+          </div>
+
+          <div class="settings-card">
+            <h2 class="section-heading">Preferences</h2>
+            <label class="settings-row">
+              <span>Default view</span>
+              <select id="defaultViewSelect">
+                <option value="grid">Grid</option>
+                <option value="list">List</option>
+              </select>
+            </label>
+            <p class="settings-hint">Applies next time you open My Files, Favorites, Recent, or Trash.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ============================== DRAG & DROP OVERLAY ============================== -->
+  <div class="drop-overlay" id="dropOverlay" hidden>
+    <div class="drop-overlay-inner">
+      <div data-icon="upload" class="drop-overlay-icon" aria-hidden="true"></div>
+      <p>Drop files to upload</p>
+    </div>
+  </div>
+
+  <!-- ============================== UPLOAD QUEUE PANEL ============================== -->
+  <div class="upload-panel" id="uploadPanel" hidden>
+    <div class="upload-panel-header">
+      <span>Uploads</span>
+      <div class="upload-panel-controls">
+        <button class="text-btn" id="cancelAllBtn">Cancel all</button>
+        <button class="text-btn" id="clearFinishedBtn">Clear finished</button>
+        <button class="icon-btn icon-btn-sm" id="collapseUploadPanel" data-icon="chevron-down" aria-label="Collapse"></button>
+      </div>
+    </div>
+    <div class="upload-panel-list" id="uploadPanelList"></div>
+  </div>
+
+  <!-- ============================== MODALS ============================== -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+
+    <div class="modal" id="newFolderModal" hidden>
+      <h2>New folder</h2>
+      <input type="text" id="newFolderInput" placeholder="Folder name" maxlength="255">
+      <div class="modal-actions">
+        <button class="btn" data-close-modal>Cancel</button>
+        <button class="btn btn-accent" id="confirmNewFolder">Create folder</button>
+      </div>
+    </div>
+
+    <div class="modal" id="renameModal" hidden>
+      <h2 id="renameModalTitle">Rename</h2>
+      <input type="text" id="renameInput" maxlength="255">
+      <div class="modal-actions">
+        <button class="btn" data-close-modal>Cancel</button>
+        <button class="btn btn-accent" id="confirmRename">Save</button>
+      </div>
+    </div>
+
+    <div class="modal" id="moveModal" hidden>
+      <h2>Move to folder</h2>
+      <div class="move-folder-list" id="moveFolderList"></div>
+      <div class="modal-actions">
+        <button class="btn" data-close-modal>Cancel</button>
+        <button class="btn btn-accent" id="confirmMove">Move here</button>
+      </div>
+    </div>
+
+    <div class="modal modal-wide" id="previewModal" hidden>
+      <div class="preview-modal-header">
+        <span id="previewFileName">–</span>
+        <div class="preview-modal-actions">
+          <button class="icon-btn" id="previewDownloadBtn" data-icon="download" aria-label="Download"></button>
+          <button class="icon-btn" data-close-modal data-icon="close" aria-label="Close"></button>
+        </div>
+      </div>
+      <div class="preview-modal-body" id="previewModalBody"></div>
+    </div>
+
+  </div>
+
+  <div class="context-menu" id="contextMenu" hidden></div>
+  <div class="toast-container" id="toastContainer"></div>
+  <input type="file" id="filePicker" multiple hidden>
+</div>
+{% endblock %}
